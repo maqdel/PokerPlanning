@@ -14,7 +14,7 @@ public sealed class SessionManager
     private readonly TimeSpan closedCodeRetention = TimeSpan.FromHours(24);
     private readonly TimeSpan reconnectionWindow = TimeSpan.FromMinutes(5);
     private readonly TimeSpan activeSessionInactivityLimit = TimeSpan.FromHours(2);
-    private static readonly HashSet<int> AllowedCards = [1, 2, 3, 5, 8, 13, 21];
+    private static readonly HashSet<int> AllowedCards = [1, 2, 3, 5, 8, 13];
 
     public static string NormalizeName(string name)
     {
@@ -437,9 +437,19 @@ public sealed class SessionManager
                 .Where(card => card.HasValue)
                 .Select(card => card!.Value)
                 .ToArray();
-            average = votes.Length == 0
-                ? "No votes yet"
-                : votes.Average().ToString("0.##", CultureInfo.InvariantCulture);
+            if (votes.Length == 0)
+            {
+                average = "No votes yet";
+            }
+            else
+            {
+                var arithmeticAverage = votes.Average();
+                var nearestCard = AllowedCards
+                    .OrderBy(card => Math.Abs(card - arithmeticAverage))
+                    .ThenByDescending(card => card)
+                    .First();
+                average = nearestCard.ToString(CultureInfo.InvariantCulture);
+            }
         }
 
         return new SessionPublicDto(

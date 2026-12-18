@@ -16,7 +16,7 @@ SignalR session groups are active. A participant may join a group only with vali
 
 ## Phase 4 status
 
-Participants can submit or change Fibonacci-style votes during an open round. Secret values are not included in public voting state. Administrators can reveal cards and start a new hand through credential-authorized SignalR actions. Revealed state includes card values and the server-calculated average.
+Participants can submit or change Fibonacci-style votes during an open round. Secret values are not included in public voting state. Administrators can reveal cards and start a new hand through credential-authorized SignalR actions. Revealed state includes card values and the server-calculated average rounded to the nearest available card value, with exact ties rounded up.
 
 ## Phase 5 status
 

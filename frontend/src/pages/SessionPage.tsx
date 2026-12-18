@@ -170,7 +170,7 @@ export function SessionPage() {
   }
 
   return (
-    <main className="page-enter min-h-screen px-4 py-6 sm:px-6 sm:py-10">
+    <main className="page-enter min-h-screen px-4 pb-6 pt-16 sm:px-6 sm:pb-10 sm:pt-16">
       <section className="mx-auto max-w-5xl">
         <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
@@ -221,7 +221,7 @@ export function SessionPage() {
             <h2 className="text-lg font-bold text-slate-900">Choose a card</h2>
             <p className="mt-1 text-sm text-slate-500">Your selection stays private until the hand is revealed.</p>
             <div className="mt-4 flex flex-wrap gap-3">
-              {[1, 2, 3, 5, 8, 13, 21].map(card => (
+              {[1, 2, 3, 5, 8, 13].map(card => (
                 <button
                   key={card}
                   type="button"

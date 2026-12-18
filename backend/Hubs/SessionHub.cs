@@ -85,7 +85,7 @@ public sealed class SessionHub : Hub
         }
         catch (InvalidVoteException)
         {
-            throw new HubException("Vote must be one of 1, 2, 3, 5, 8, 13 or 21.");
+            throw new HubException("Vote must be one of 1, 2, 3, 5, 8 or 13.");
         }
         catch (UnauthorizedParticipantException)
         {

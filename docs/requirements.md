@@ -16,7 +16,7 @@ The product requirements are maintained in `.github/prompts/poker-planning.promp
 - Seven-phase implementation from setup through responsive final verification.
 - Six-digit sessions and case-insensitive duplicate-name validation.
 - Private in-memory votes that are only revealed by the administrator.
-- Server-calculated averages, excluding participants with no vote.
+- Server-calculated averages, excluding participants with no vote and mapped to the nearest available card value; exact ties round up.
 - Secure participant and administrative credentials.
 - SignalR session groups and reconnection state updates.
 - Two-hour active-session inactivity expiration and 24-hour closed-code retention.

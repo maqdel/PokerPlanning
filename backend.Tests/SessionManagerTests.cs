@@ -130,6 +130,7 @@ public class SessionManagerTests
     [Theory]
     [InlineData(4)]
     [InlineData(20)]
+    [InlineData(21)]
     [InlineData(0)]
     public void SubmitVote_RejectsInvalidCards(int card)
     {
@@ -160,7 +161,7 @@ public class SessionManagerTests
             created.Session.SessionId,
             created.AdminSecret);
 
-        Assert.Equal("6", revealed!.Average);
+        Assert.Equal("5", revealed!.Average);
         Assert.All(revealed.Participants, participant =>
         {
             if (participant.ParticipantId == lin.ParticipantId)
@@ -188,7 +189,7 @@ public class SessionManagerTests
     }
 
     [Fact]
-    public void RevealHand_UsesAtMostTwoDecimalPlacesWithoutFibonacciRounding()
+    public void RevealHand_RoundsAverageToNearestAvailableCard()
     {
         var sessions = new SessionManager();
         var created = sessions.CreateSession("Ada");
@@ -203,7 +204,22 @@ public class SessionManagerTests
 
         var revealed = sessions.RevealHand(created.Session.SessionId, created.AdminSecret);
 
-        Assert.Equal("7.75", revealed!.Average);
+        Assert.Equal("8", revealed!.Average);
+    }
+
+    [Fact]
+    public void RevealHand_RoundsTiesUpToHigherAvailableCard()
+    {
+        var sessions = new SessionManager();
+        var created = sessions.CreateSession("Ada");
+        var grace = sessions.JoinSession(created.Session.SessionId, "Grace");
+
+        sessions.SubmitVote(created.Session.SessionId, created.ParticipantId, created.ParticipantCredential, 2);
+        sessions.SubmitVote(grace.Session.SessionId, grace.ParticipantId, grace.ParticipantCredential, 3);
+
+        var revealed = sessions.RevealHand(created.Session.SessionId, created.AdminSecret);
+
+        Assert.Equal("3", revealed!.Average);
     }
 
     [Fact]

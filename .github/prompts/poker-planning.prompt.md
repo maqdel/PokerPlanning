@@ -63,7 +63,7 @@ No permitir ingresos a sesiones finalizadas. Implementar una política coherente
 
 ## 7. CARTAS Y VOTACIÓN
 
-Valores permitidos: 1, 2, 3, 5, 8, 13, 21.
+Valores permitidos: 1, 2, 3, 5, 8, 13.
 
 Cada participante tiene una carta visible en el tablero. Inicialmente está boca abajo, sin voto y con contorno neutro.
 
@@ -83,9 +83,9 @@ Puede ejecutarse desde una ronda abierta o revelada. Reiniciar los votos de todo
 
 ## 10. SHOW HAND
 
-Cambiar el estado de la ronda a Revealed. Revelar los valores de quienes votaron, bloquear toda nueva selección o modificación (también del administrador) y calcular en el servidor el promedio aritmético de votos recibidos, excluyendo `No vote`.
+Cambiar el estado de la ronda a Revealed. Revelar los valores de quienes votaron, bloquear toda nueva selección o modificación (también del administrador) y calcular en el servidor el promedio aritmético de votos recibidos, excluyendo `No vote`. Después, mostrar como resultado el valor permitido más cercano de la lista de cartas, siempre como entero. Si el promedio queda exactamente entre dos valores permitidos, elegir el mayor.
 
-Mostrar máximo dos decimales, sin redondear a Fibonacci. Si no hay votos, mostrar `No votes yet`. Ejemplo: 5, 8, 5, 13 => 7.75.
+Si no hay votos, mostrar `No votes yet`. Ejemplo: 5, 8, 5, 13 => promedio aritmético 7.75, resultado mostrado 8.
 
 ## 11. END SESSION
 
@@ -142,7 +142,7 @@ Tarjetas blancas, fondo neutro, bordes redondeados, sombras suaves, tipografía 
 - Carta revelada: boca arriba con valor.
 - Sin voto tras revelar: `No vote`.
 
-Panel seleccionable: 1, 2, 3, 5, 8, 13, 21. Destacar selección propia.
+Panel seleccionable: 1, 2, 3, 5, 8, 13. Destacar selección propia.
 
 Mostrar estados Connecting, Connected, Reconnecting, Disconnected, Waiting for votes, Results revealed y Session ended. Manejar errores sin perder el estado innecesariamente.
 
@@ -166,7 +166,7 @@ Probar:
 - Múltiples participantes sincronizados.
 - Voto válido, modificación durante Voting y rechazo tras Revealed.
 - Privacidad de valores antes de Show hand.
-- Show hand, promedio correcto, exclusión de abstenciones y cero votos.
+- Show hand, resultado entero ajustado a la carta permitida más cercana, exclusión de abstenciones, desempate hacia el valor mayor y cero votos.
 - New hand desde Voting y Revealed.
 - End session y bloqueo posterior.
 - Rechazo de acciones administrativas sin credenciales.

@@ -6,6 +6,7 @@ import { createSessionConnection } from './services/sessionConnection'
 import { CreateSessionPage } from './pages/CreateSessionPage'
 import { JoinSessionPage } from './pages/JoinSessionPage'
 import { SessionPage } from './pages/SessionPage'
+import { CognizantLogo } from './components/CognizantLogo'
 
 function HomePage() {
   const [backendStatus, setBackendStatus] = useState('Connecting...')
@@ -72,12 +73,15 @@ function HomePage() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/create" element={<CreateSessionPage />} />
-      <Route path="/join" element={<JoinSessionPage />} />
-      <Route path="/session/:sessionId" element={<SessionPage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <>
+      <CognizantLogo />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/create" element={<CreateSessionPage />} />
+        <Route path="/join" element={<JoinSessionPage />} />
+        <Route path="/session/:sessionId" element={<SessionPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   )
 }
